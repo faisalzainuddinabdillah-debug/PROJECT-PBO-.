@@ -1,0 +1,16 @@
+flowchart TD
+    A([Mulai]) --> B[/Input plat, pemilik, jenis/]
+    B --> C{Validasi input}
+    C -- tidak valid --> D[Tampilkan pesan error]
+    D --> B
+    C -- valid --> E{Plat sudah aktif?}
+    E -- ya --> F[Tolak: kendaraan masih di area]
+    F --> B
+    E -- tidak --> G{Slot jenis tersedia?}
+    G -- tidak --> H[Masukkan ke daftar tunggu]
+    H --> I[Tampilkan AreaPenuhException]
+    I --> B
+    G -- ya --> J[Alokasikan slot]
+    J --> K[Buat tiket & simpan CSV]
+    K --> L[Tampilkan ID tiket & kode slot]
+    L --> M([Selesai])

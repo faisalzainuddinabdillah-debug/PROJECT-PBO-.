@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor Petugas
+    participant UI as MasukPanel
+    participant Svc as ParkirService
+    participant Area as AreaParkir
+    participant Slot as SlotParkir
+    participant Repo as TiketRepository
+    participant File as tiket.csv
+
+    Petugas->>UI: isi plat, pemilik, jenis, klik "Proses Masuk"
+    UI->>Svc: kendaraanMasuk(plat, jenis, pemilik)
+    Svc->>Svc: new Motor/Mobil (validasi plat & pemilik)
+    alt plat sudah aktif
+        Svc-->>UI: throw ValidasiException
+        UI-->>Petugas: pesan "kendaraan masih di area"
+    else plat belum aktif
+        Svc->>Area: alokasikan(jenis)
+        alt slot tersedia
+            Area-->>Svc: SlotParkir
+            Svc->>Slot: tempati(kendaraan)
+            Svc->>Svc: buat Tiket(id, waktuMasuk=now)
+            Svc->>Repo: simpanSemua(tiketList)
+            Repo->>File: tulis CSV
+            Svc-->>UI: Tiket
+            UI-->>Petugas: tampilkan slot & ID tiket
+        else area penuh
+            Area-->>Svc: throw AreaPenuhException
+            Svc->>Svc: masukkan plat ke daftar tunggu
+            Svc-->>UI: throw AreaPenuhException
+            UI-->>Petugas: pesan area penuh + daftar tunggu
+        end
+    end

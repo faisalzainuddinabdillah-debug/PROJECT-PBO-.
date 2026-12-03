@@ -1,0 +1,37 @@
+flowchart LR
+    Petugas((Petugas))
+    Admin((Admin))
+
+    subgraph SP[Sistem SmartPark]
+        UC1([Login])
+        UC2([Kendaraan Masuk])
+        UC3([Kendaraan Keluar & Bayar])
+        UC4([Cek Ketersediaan Slot])
+        UC5([Lihat Riwayat])
+        UC6([Lihat & Ekspor Laporan])
+        UC7([Kelola Slot Parkir])
+        UC8([Kelola Pengguna])
+        UC9([Tangani Area Penuh])
+    end
+
+    Petugas --> UC1
+    Petugas --> UC2
+    Petugas --> UC3
+    Petugas --> UC4
+    Petugas --> UC5
+    Petugas --> UC6
+    Petugas --> UC9
+
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+    Admin --> UC5
+    Admin --> UC6
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC9
+
+    UC2 -.->|include| UC4
+    UC2 -.->|extend| UC9
+    UC3 -.->|include| UC4

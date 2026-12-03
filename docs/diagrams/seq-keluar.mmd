@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor Petugas
+    participant UI as KeluarPanel
+    participant Svc as ParkirService
+    participant T as Tiket
+    participant Tarif as StrategiTarif
+    participant Area as AreaParkir
+    participant Repo as TiketRepository
+
+    Petugas->>UI: input plat, klik "Cari Tiket"
+    UI->>Svc: cariTiketAktif(plat)
+    Svc-->>UI: Tiket
+    UI-->>Petugas: tampilkan durasi & tarif
+
+    Petugas->>UI: pilih metode, isi uang, klik "Bayar"
+    UI->>Svc: kendaraanKeluar(plat, metode, uang, waktuKeluar)
+    Svc->>T: hitungDurasiJam(waktuKeluar)
+    T-->>Svc: durasi (pembulatan ke atas)
+    Svc->>Tarif: hitungTarif(durasi)
+    Tarif-->>Svc: tarif progresif
+    Svc->>Svc: new Pembayaran(...)
+    alt uang tunai kurang
+        Svc-->>UI: throw PembayaranKurangException
+        UI-->>Petugas: pesan uang kurang, tiket tetap aktif
+    else pembayaran valid
+        Svc->>T: selesaikan(tarif, waktuKeluar, metode)
+        Svc->>Area: bebaskan(slot)
+        Svc->>Repo: simpanSemua(tiketList)
+        Svc->>Svc: promosikanAntrean(jenis)
+        Svc-->>UI: Pembayaran
+        UI-->>Petugas: tampilkan struk & kembalian
+    end

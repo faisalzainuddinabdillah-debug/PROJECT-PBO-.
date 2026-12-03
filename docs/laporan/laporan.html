@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Project UAS PBO — SmartPark</title>
+<style>
+  @page { size: A4; margin: 2.2cm 2.2cm 2.2cm 2.6cm; }
+  body { font-family: "Times New Roman", Georgia, serif; font-size: 12pt; line-height: 1.55; color: #111; margin: 0;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1 { font-size: 16pt; text-align: center; margin: 0 0 18pt; text-transform: uppercase; }
+  h2 { font-size: 13.5pt; margin: 20pt 0 8pt; }
+  h3 { font-size: 12pt; margin: 14pt 0 6pt; }
+  p { text-align: justify; margin: 0 0 8pt; text-indent: 1.2cm; }
+  p.noindent { text-indent: 0; }
+  ul, ol { margin: 0 0 8pt 1.2cm; }
+  li { margin-bottom: 4pt; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0 12pt; font-size: 10.5pt; }
+  th, td { border: 1px solid #444; padding: 5pt 6pt; vertical-align: top; }
+  th { background: #e8eef7; text-align: center; }
+  td.center { text-align: center; }
+  figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figcaption { font-size: 10.5pt; margin-top: 4pt; font-style: italic; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.35;
+        background: #f6f7f9; border: 1px solid #d8dde5; border-left: 3px solid #1565c0;
+        padding: 8pt 10pt; overflow-x: auto; white-space: pre-wrap; margin: 6pt 0 10pt; text-indent: 0; }
+  code { font-family: Consolas, monospace; font-size: 10pt; background: #f2f4f7; padding: 0 2px; }
+  .bab { page-break-before: always; }
+  .cover { text-align: center; page-break-after: always; }
+  .cover .univ { font-size: 14pt; font-weight: bold; margin-top: 10pt; }
+  .cover .prodi { font-size: 12pt; margin-top: 2pt; }
+  .cover .judul { font-size: 22pt; font-weight: bold; margin: 60pt 0 10pt; }
+  .cover .sub { font-size: 13pt; margin-bottom: 60pt; }
+  .cover .box { display: inline-block; text-align: left; font-size: 12pt; line-height: 1.9; }
+  .toc { page-break-after: always; }
+  .toc div { margin: 3pt 0; }
+  .toc .lvl1 { font-weight: bold; margin-top: 8pt; }
+  .toc .lvl2 { margin-left: 1cm; }
+  .note { background: #fff8e1; border: 1px solid #f0c36d; padding: 8pt 10pt; font-size: 10.5pt; }
+  .wire { font-family: Consolas, monospace; font-size: 9pt; white-space: pre; background: #fbfbfb;
+          border: 1px dashed #888; padding: 8pt; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<!-- ================= HALAMAN JUDUL ================= -->
+<div class="cover">
+  <div class="univ">KEMENTERIAN PENDIDIKAN, KEBUDAYAAN, RISET, DAN TEKNOLOGI</div>
+  <div class="univ">UNIVERSITAS SILIWANGI</div>
+  <div class="univ">FAKULTAS TEKNIK</div>
+  <div class="prodi">PROGRAM STUDI INFORMATIKA</div>
+  <hr style="margin:26pt 0;">
+  <div class="judul">SMARTPARK</div>
+  <div class="sub">Smart Parking Management System<br>Laporan Project Ujian Akhir Semester<br>Mata Kuliah Pemrograman Berorientasi Objek</div>
+  <div class="box">
+    <b>Disusun oleh:</b><br>
+    1. Kia Maulana Dwi Putra &nbsp;&nbsp;&nbsp; (257006111211)<br>
+    2. Faishal Jaenudin Abdilah &nbsp;&nbsp; (257006111210)<br>
+    3. Andre Manika &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (257006111213)
+  </div>
+  <div style="margin-top:70pt;font-size:12pt;">
+    <b>PROGRAM STUDI INFORMATIKA<br>FAKULTAS TEKNIK<br>UNIVERSITAS SILIWANGI<br>2026</b>
+  </div>
+</div>
+
+<!-- ================= DAFTAR ISI ================= -->
+<div class="toc">
+  <h1>Daftar Isi</h1>
+  <div class="lvl1">BAB I PENDAHULUAN</div>
+  <div class="lvl2">1.1 Latar Belakang</div>
+  <div class="lvl2">1.2 Rumusan Masalah</div>
+  <div class="lvl2">1.3 Tujuan Pengembangan</div>
+  <div class="lvl2">1.4 Batasan Masalah</div>
+  <div class="lvl2">1.5 Manfaat</div>
+  <div class="lvl2">1.6 Metodologi Pengembangan</div>
+  <div class="lvl1">BAB II OBJECT-ORIENTED ANALYSIS (OOA)</div>
+  <div class="lvl2">2.1 Analisis Permasalahan</div>
+  <div class="lvl2">2.2 Identifikasi Aktor</div>
+  <div class="lvl2">2.3 Aturan Bisnis</div>
+  <div class="lvl2">2.4 Kebutuhan Fungsional</div>
+  <div class="lvl2">2.5 Kebutuhan Nonfungsional</div>
+  <div class="lvl2">2.6 Use Case Diagram</div>
+  <div class="lvl2">2.7 Use Case Scenario</div>
+  <div class="lvl2">2.8 Identifikasi Objek dan Kelas Konseptual</div>
+  <div class="lvl2">2.9 Conceptual Class Diagram</div>
+  <div class="lvl1">BAB III OBJECT-ORIENTED DESIGN (OOD)</div>
+  <div class="lvl2">3.1 Design Class Diagram</div>
+  <div class="lvl2">3.2 Perancangan Atribut, Method, dan Visibility</div>
+  <div class="lvl2">3.3 Hubungan Antarkelas</div>
+  <div class="lvl2">3.4 Sequence Diagram</div>
+  <div class="lvl2">3.5 Activity Diagram</div>
+  <div class="lvl2">3.6 Rancangan Antarmuka</div>
+  <div class="lvl2">3.7 Mekanisme Penyimpanan Data</div>
+  <div class="lvl1">BAB IV OBJECT-ORIENTED PROGRAMMING (OOP)</div>
+  <div class="lvl2">4.1 Lingkungan dan Struktur Proyek</div>
+  <div class="lvl2">4.2 Penerapan Encapsulation</div>
+  <div class="lvl2">4.3 Penerapan Inheritance</div>
+  <div class="lvl2">4.4 Penerapan Polymorphism</div>
+  <div class="lvl2">4.5 Penerapan Abstraction</div>
+  <div class="lvl2">4.6 Association, Aggregation, dan Composition</div>
+  <div class="lvl2">4.7 Exception Handling</div>
+  <div class="lvl2">4.8 Collection</div>
+  <div class="lvl2">4.9 Logika Bisnis Tarif Progresif</div>
+  <div class="lvl2">4.10 Cara Menjalankan Aplikasi</div>
+  <div class="lvl1">BAB V PENGUJIAN DAN PEMBAHASAN</div>
+  <div class="lvl2">5.1 Metode Pengujian</div>
+  <div class="lvl2">5.2 Hasil Pengujian</div>
+  <div class="lvl2">5.3 Pembahasan</div>
+  <div class="lvl1">BAB VI KESIMPULAN DAN SARAN</div>
+  <div class="lvl1">DAFTAR PUSTAKA</div>
+  <div class="lvl1">LAMPIRAN</div>
+</div>
+
+<!-- ================= BAB I ================= -->
+<div class="bab">
+<h1>BAB I<br>PENDAHULUAN</h1>
+
+<h2>1.1 Latar Belakang</h2>
+<p>Area parkir kampus, pusat perbelanjaan, dan perkantoran umumnya masih dikelola secara manual. Petugas mencatat nomor polisi pada kertas, menyerahkan karcis, lalu menghitung tarif dengan kalkulator saat kendaraan keluar. Cara ini menimbulkan beberapa masalah: petugas tidak mengetahui slot mana yang masih kosong, perhitungan tarif progresif rawan salah, karcis mudah hilang, dan rekap pendapatan harian harus dijumlah ulang secara manual.</p>
+<p>SmartPark dikembangkan sebagai aplikasi desktop yang menggantikan proses manual tersebut. Aplikasi mengalokasikan slot parkir secara otomatis berdasarkan jenis kendaraan, mencatat waktu masuk dan keluar, menghitung tarif progresif, menangani kondisi area penuh melalui daftar tunggu, serta menyajikan laporan pendapatan harian yang dapat diekspor.</p>
+<p>Selain menjawab kebutuhan operasional, project ini menjadi sarana penerapan konsep pemrograman berorientasi objek: enkapsulasi, pewarisan, polimorfisme, dan abstraksi, dilengkapi asosiasi, agregasi, komposisi, penanganan eksepsi, dan koleksi.</p>
+
+<h2>1.2 Rumusan Masalah</h2>
+<ol>
+  <li>Bagaimana merancang sistem parkir yang mampu mengalokasikan slot berdasarkan jenis kendaraan dan ketersediaan?</li>
+  <li>Bagaimana menghitung tarif parkir progresif secara otomatis dan akurat?</li>
+  <li>Bagaimana menangani kondisi area parkir penuh tanpa menghentikan layanan?</li>
+  <li>Bagaimana menerapkan konsep OOA, OOD, dan OOP secara konsisten pada aplikasi Java?</li>
+</ol>
+
+<h2>1.3 Tujuan Pengembangan</h2>
+<ol>
+  <li>Membangun aplikasi desktop Smart Parking Management System berbasis Java Swing.</li>
+  <li>Mengotomatiskan alokasi slot, pencatatan transaksi, dan perhitungan tarif progresif.</li>
+  <li>Menyediakan daftar tunggu otomatis ketika area parkir penuh.</li>
+  <li>Menyediakan riwayat transaksi dan laporan pendapatan harian yang dapat diekspor.</li>
+  <li>Mendemonstrasikan penerapan empat pilar OOP beserta konsep pendukungnya.</li>
+</ol>
+
+<h2>1.4 Batasan Masalah</h2>
+<ul>
+  <li>Aplikasi digunakan oleh petugas dan admin pada satu lokasi parkir, bukan multi-cabang.</li>
+  <li>Tidak terintegrasi dengan perangkat keras (palang otomatis, sensor, kamera plat).</li>
+  <li>Pembayaran bersifat simulasi (tunai, QRIS, debit) tanpa payment gateway nyata.</li>
+  <li>Data disimpan pada berkas CSV, bukan server basis data.</li>
+  <li>Aplikasi berjalan di desktop dengan Java 21.</li>
+</ul>
+
+<h2>1.5 Manfaat</h2>
+<p class="noindent"><b>Bagi petugas:</b> proses masuk dan keluar kendaraan menjadi cepat dan konsisten. <b>Bagi admin:</b> laporan pendapatan tersedia seketika dan dapat diekspor. <b>Bagi mahasiswa:</b> project menjadi bukti penerapan analisis, perancangan, dan implementasi berorientasi objek secara utuh.</p>
+
+<h2>1.6 Metodologi Pengembangan</h2>
+<p>Pengembangan mengikuti tiga tahap wajib: <b>Object-Oriented Analysis (OOA)</b> untuk memahami masalah dan memodelkan domain, <b>Object-Oriented Design (OOD)</b> untuk merancang kelas, interaksi, antarmuka, dan penyimpanan, serta <b>Object-Oriented Programming (OOP)</b> untuk mengimplementasikan rancangan menjadi aplikasi Java yang diuji dengan skenario pengujian.</p>
+</div>
+
+<!-- ================= BAB II ================= -->
+<div class="bab">
+<h1>BAB II<br>OBJECT-ORIENTED ANALYSIS (OOA)</h1>
+
+<h2>2.1 Analisis Permasalahan</h2>
+<p>Berdasarkan observasi proses manual, ditemukan empat akar masalah utama:</p>
+<table>
+  <tr><th style="width:6%">No</th><th style="width:30%">Masalah</th><th>Dampak</th></tr>
+  <tr><td class="center">1</td><td>Ketersediaan slot tidak diketahui secara real-time</td><td>Petugas harus berkeliling; kendaraan menumpuk di pintu masuk.</td></tr>
+  <tr><td class="center">2</td><td>Tarif progresif dihitung manual</td><td>Salah hitung, keluhan pengendara, potensi kerugian.</td></tr>
+  <tr><td class="center">3</td><td>Karcis kertas mudah hilang</td><td>Sengketa durasi parkir dan tarif.</td></tr>
+  <tr><td class="center">4</td><td>Rekap pendapatan manual</td><td>Laporan lambat dan tidak akurat.</td></tr>
+</table>
+<p>Solusi yang dikembangkan: satu aplikasi desktop yang memusatkan data slot, tiket, tarif, dan pembayaran, dengan alokasi otomatis dan perhitungan tarif oleh sistem.</p>
+
+<h2>2.2 Identifikasi Aktor</h2>
+<table>
+  <tr><th style="width:16%">Aktor</th><th style="width:34%">Deskripsi</th><th>Tanggung Jawab Utama</th></tr>
+  <tr><td>Petugas</td><td>Operator harian pintu parkir</td><td>Registrasi kendaraan masuk, proses keluar dan pembayaran, melihat ketersediaan, riwayat, dan laporan.</td></tr>
+  <tr><td>Admin</td><td>Pengelola area parkir</td><td>Semua tugas petugas, ditambah mengelola slot parkir dan akun pengguna.</td></tr>
+</table>
+
+<h2>2.3 Aturan Bisnis</h2>
+<table>
+  <tr><th style="width:8%">Kode</th><th>Aturan</th></tr>
+  <tr><td class="center">R1</td><td>Satu nomor polisi hanya boleh memiliki satu tiket aktif pada satu waktu.</td></tr>
+  <tr><td class="center">R2</td><td>Slot dialokasikan otomatis sesuai jenis kendaraan: motor ke zona motor, mobil ke zona mobil.</td></tr>
+  <tr><td class="center">R3</td><td>Jika slot jenis tersebut habis, kendaraan masuk daftar tunggu dan sistem memberi pesan area penuh.</td></tr>
+  <tr><td class="center">R4</td><td>Tarif dihitung saat keluar, dibulatkan ke atas per jam dengan durasi minimal satu jam.</td></tr>
+  <tr><td class="center">R5</td><td>Pembayaran tunai kurang dari tarif ditolak; tiket tetap aktif.</td></tr>
+  <tr><td class="center">R6</td><td>Slot kembali kosong setelah pembayaran berhasil.</td></tr>
+  <tr><td class="center">R7</td><td>Hanya admin yang boleh menambah/menghapus slot dan mengelola pengguna.</td></tr>
+  <tr><td class="center">R8</td><td>Data disimpan ke berkas setiap kali terjadi perubahan status.</td></tr>
+</table>
+
+<h2>2.4 Kebutuhan Fungsional</h2>
+<table>
+  <tr><th style="width:8%">Kode</th><th style="width:24%">Fungsi</th><th>Deskripsi</th></tr>
+  <tr><td class="center">F01</td><td>Login multi-role</td><td>Autentikasi admin dan petugas dengan hak akses berbeda.</td></tr>
+  <tr><td class="center">F02</td><td>Registrasi kendaraan masuk</td><td>Input plat, pemilik, jenis; sistem membuat tiket dan mengalokasikan slot.</td></tr>
+  <tr><td class="center">F03</td><td>Cek ketersediaan slot</td><td>Dashboard menampilkan jumlah dan denah slot kosong/terisi.</td></tr>
+  <tr><td class="center">F04</td><td>Proses kendaraan keluar</td><td>Pencarian tiket aktif berdasarkan plat, tampil durasi dan tarif.</td></tr>
+  <tr><td class="center">F05</td><td>Perhitungan tarif progresif</td><td>Tarif berbeda per jam dan per jenis kendaraan.</td></tr>
+  <tr><td class="center">F06</td><td>Pembayaran</td><td>Metode tunai, QRIS, debit; tunai menghitung kembalian.</td></tr>
+  <tr><td class="center">F07</td><td>Penanganan area penuh</td><td>Pesan jelas dan daftar tunggu; promosi otomatis saat slot kosong.</td></tr>
+  <tr><td class="center">F08</td><td>Riwayat transaksi</td><td>Daftar seluruh tiket dengan filter plat.</td></tr>
+  <tr><td class="center">F09</td><td>Laporan harian</td><td>Rekap transaksi dan total pendapatan per tanggal, ekspor CSV.</td></tr>
+  <tr><td class="center">F10</td><td>Kelola slot &amp; pengguna</td><td>Admin menambah/menghapus slot dan membuat akun petugas.</td></tr>
+</table>
+
+<h2>2.5 Kebutuhan Nonfungsional</h2>
+<table>
+  <tr><th style="width:8%">Kode</th><th style="width:22%">Aspek</th><th>Kriteria</th></tr>
+  <tr><td class="center">N01</td><td>Kinerja</td><td>Transaksi masuk/keluar selesai &lt; 1 detik untuk 35 slot.</td></tr>
+  <tr><td class="center">N02</td><td>Keandalan data</td><td>Data tetap konsisten setelah aplikasi ditutup dan dibuka kembali.</td></tr>
+  <tr><td class="center">N03</td><td>Usability</td><td>Pesan kesalahan jelas; alur utama maksimal tiga langkah.</td></tr>
+  <tr><td class="center">N04</td><td>Portabilitas</td><td>Berjalan pada Windows/Linux dengan Java 21 tanpa dependency eksternal.</td></tr>
+</table>
+
+<h2>2.6 Use Case Diagram</h2>
+<figure>
+  <img src="../diagrams/usecase.svg" alt="Use Case Diagram">
+  <figcaption>Gambar 2.1 Use Case Diagram SmartPark</figcaption>
+</figure>
+<p>Terdapat sembilan use case. Petugas menjalankan proses operasional harian, sedangkan admin memiliki tambahan use case pengelolaan slot dan pengguna. Use case <i>Kendaraan Masuk</i> meng-<i>include</i> pengecekan ketersediaan dan dapat <i>extend</i> ke penanganan area penuh.</p>
+
+<h2>2.7 Use Case Scenario</h2>
+
+<h3>2.7.1 Skenario UC-02: Kendaraan Masuk</h3>
+<table>
+  <tr><th style="width:22%">Elemen</th><th>Keterangan</th></tr>
+  <tr><td>Aktor</td><td>Petugas</td></tr>
+  <tr><td>Prakondisi</td><td>Petugas sudah login; area parkir memiliki minimal satu slot kosong.</td></tr>
+  <tr><td>Pascakondisi</td><td>Tiket aktif terbentuk, satu slot terisi, data tersimpan di CSV.</td></tr>
+  <tr><td>Alur utama</td><td>1) Petugas membuka tab Kendaraan Masuk. 2) Mengisi plat, pemilik, memilih jenis. 3) Klik Proses Masuk. 4) Sistem memvalidasi input. 5) Sistem mengalokasikan slot sesuai jenis. 6) Sistem membuat tiket dan menyimpan data. 7) Sistem menampilkan kode slot dan ID tiket.</td></tr>
+  <tr><td>Alur alternatif A</td><td>Plat masih aktif &rarr; sistem menolak dengan pesan "Kendaraan masih berada di area parkir".</td></tr>
+  <tr><td>Alur alternatif B</td><td>Slot jenis tersebut habis &rarr; sistem menampilkan pesan area penuh dan memasukkan plat ke daftar tunggu.</td></tr>
+</table>
+
+<h3>2.7.2 Skenario UC-03: Kendaraan Keluar dan Pembayaran</h3>
+<table>
+  <tr><th style="width:22%">Elemen</th><th>Keterangan</th></tr>
+  <tr><td>Aktor</td><td>Petugas</td></tr>
+  <tr><td>Prakondisi</td><td>Terdapat tiket aktif untuk plat yang dicari.</td></tr>
+  <tr><td>Pascakondisi</td><td>Tiket berstatus SELESAI, slot kosong, pembayaran tercatat.</td></tr>
+  <tr><td>Alur utama</td><td>1) Petugas membuka tab Kendaraan Keluar. 2) Memasukkan plat dan klik Cari Tiket. 3) Sistem menampilkan durasi dan tarif. 4) Petugas memilih metode dan memasukkan uang. 5) Klik Bayar. 6) Sistem memvalidasi pembayaran, menutup tiket, membebaskan slot. 7) Sistem menampilkan struk.</td></tr>
+  <tr><td>Alur alternatif</td><td>Uang tunai kurang &rarr; sistem menolak dan tiket tetap aktif. Tiket tidak ditemukan &rarr; pesan kesalahan.</td></tr>
+</table>
+
+<h3>2.7.3 Skenario UC-07: Kelola Slot Parkir</h3>
+<table>
+  <tr><th style="width:22%">Elemen</th><th>Keterangan</th></tr>
+  <tr><td>Aktor</td><td>Admin</td></tr>
+  <tr><td>Prakondisi</td><td>Admin sudah login.</td></tr>
+  <tr><td>Pascakondisi</td><td>Daftar slot dan berkas slot.csv diperbarui.</td></tr>
+  <tr><td>Alur utama</td><td>1) Admin membuka tab Kelola Slot. 2) Mengisi kode slot dan memilih jenis. 3) Klik Tambah Slot. 4) Sistem memvalidasi format kode dan keunikan. 5) Sistem menambah slot dan menyimpan CSV.</td></tr>
+  <tr><td>Alur alternatif</td><td>Kode tidak sesuai format atau sudah dipakai &rarr; pesan validasi. Slot terisi tidak dapat dihapus.</td></tr>
+</table>
+
+<h2>2.8 Identifikasi Objek dan Kelas Konseptual</h2>
+<p>Dari narasi use case dan aturan bisnis, diidentifikasi kata benda kandidat: kendaraan, motor, mobil, slot, tiket, area parkir, pengguna, admin, petugas, pembayaran, tarif, dan laporan. Kandidat yang memiliki data dan perilaku bermakna dipertahankan sebagai kelas konseptual.</p>
+<table>
+  <tr><th style="width:22%">Kelas Konseptual</th><th style="width:26%">Atribut Utama</th><th>Tanggung Jawab</th></tr>
+  <tr><td>Kendaraan</td><td>platNomor, pemilik, jenis</td><td>Menyimpan identitas kendaraan.</td></tr>
+  <tr><td>SlotParkir</td><td>kode, zona, jenis, status</td><td>Mengetahui status kosong/terisi.</td></tr>
+  <tr><td>Tiket</td><td>id, waktuMasuk, waktuKeluar, tarif, status</td><td>Mencatat satu sesi parkir.</td></tr>
+  <tr><td>AreaParkir</td><td>nama, daftar slot</td><td>Mengelola kumpulan slot dan alokasi.</td></tr>
+  <tr><td>Pengguna</td><td>username, password, nama, role</td><td>Autentikasi dan hak akses.</td></tr>
+  <tr><td>Pembayaran</td><td>metode, jumlahBayar, kembalian</td><td>Mencatat transaksi bayar.</td></tr>
+  <tr><td>Tarif</td><td>tarif per jam</td><td>Menentukan biaya sesuai durasi.</td></tr>
+  <tr><td>Laporan</td><td>tanggal, total</td><td>Merekap pendapatan.</td></tr>
+</table>
+
+<h2>2.9 Conceptual Class Diagram</h2>
+<figure>
+  <img src="../diagrams/class-konseptual.svg" alt="Conceptual Class Diagram">
+  <figcaption>Gambar 2.2 Conceptual Class Diagram</figcaption>
+</figure>
+</div>
+
+<!-- ================= BAB III ================= -->
+<div class="bab">
+<h1>BAB III<br>OBJECT-ORIENTED DESIGN (OOD)</h1>
+
+<h2>3.1 Design Class Diagram</h2>
+<p>Rancangan detail terdiri atas 26 kelas yang dikelompokkan menjadi model domain, layanan (service), repositori, eksepsi, utilitas, dan antarmuka. Diagram berikut menampilkan kelas-kelas inti beserta atribut, method, visibility, dan relasinya.</p>
+<figure>
+  <img src="../diagrams/class-design.svg" alt="Design Class Diagram">
+  <figcaption>Gambar 3.1 Design Class Diagram SmartPark</figcaption>
+</figure>
+
+<h2>3.2 Perancangan Atribut, Method, dan Visibility</h2>
+<table>
+  <tr><th style="width:18%">Kelas</th><th style="width:34%">Atribut (visibility)</th><th>Method Utama</th></tr>
+  <tr><td>Kendaraan <i>(abstract)</i></td><td>#platNomor, #pemilik</td><td>+getPlatNomor(), +getPemilik(), +getPlatKunci(), +getJenis()</td></tr>
+  <tr><td>Motor, Mobil</td><td>-</td><td>+getJenis() (override)</td></tr>
+  <tr><td>SlotParkir</td><td>-kode, -zona, -jenis, -kendaraan</td><td>+isKosong(), +tempati(), +kosongkan()</td></tr>
+  <tr><td>Tiket</td><td>-id, -kendaraan, -slot, -waktuMasuk, -waktuKeluar, -tarif, -status, -metode</td><td>+hitungDurasiJam(), +selesaikan(), +isAktif()</td></tr>
+  <tr><td>AreaParkir</td><td>-nama, -slotList : List&lt;SlotParkir&gt;</td><td>+alokasikan(), +bebaskan(), +jumlahKosong(), +kapasitas()</td></tr>
+  <tr><td>Pengguna <i>(abstract)</i></td><td>#username, #passwordHash, #nama</td><td>+login(), +getRole(), +canManage()</td></tr>
+  <tr><td>Admin, Petugas</td><td>-</td><td>+getRole(), +canManage() (override)</td></tr>
+  <tr><td>Pembayaran</td><td>-id, -tiket, -metode, -jumlahBayar, -kembalian</td><td>+getKembalian(), +getTagihan()</td></tr>
+  <tr><td>StrategiTarif <i>(interface)</i></td><td>-</td><td>+hitungTarif(), +getNama()</td></tr>
+  <tr><td>TarifMotor, TarifMobil</td><td>-TARIF : long[]</td><td>+hitungTarif() (implementasi)</td></tr>
+  <tr><td>ParkirService</td><td>-area, -tiketRepository, -tiketList, -daftarTunggu</td><td>+kendaraanMasuk(), +kendaraanKeluar(), +cariTiketAktif()</td></tr>
+  <tr><td>LaporanService</td><td>-tiketRepository</td><td>+laporanHarian(), +totalPendapatan(), +eksporCsv()</td></tr>
+  <tr><td>AuthService</td><td>-penggunaList</td><td>+login(), +tambahPengguna()</td></tr>
+  <tr><td>Repository&lt;T&gt; <i>(interface)</i></td><td>-</td><td>+muatSemua(), +simpanSemua()</td></tr>
+</table>
+<p>Simbol <code>+</code> berarti public, <code>#</code> protected, dan <code>-</code> private. Semua atribut model bersifat private atau protected; akses dari luar hanya melalui method.</p>
+
+<h2>3.3 Hubungan Antarkelas</h2>
+<table>
+  <tr><th style="width:36%">Hubungan</th><th style="width:18%">Jenis</th><th>Penjelasan</th></tr>
+  <tr><td>Motor, Mobil &rarr; Kendaraan</td><td>Inheritance</td><td>Spesialisasi kendaraan berdasarkan jenis.</td></tr>
+  <tr><td>Admin, Petugas &rarr; Pengguna</td><td>Inheritance</td><td>Spesialisasi hak akses.</td></tr>
+  <tr><td>TarifMotor, TarifMobil &rarr; StrategiTarif</td><td>Realization</td><td>Implementasi kontrak perhitungan tarif.</td></tr>
+  <tr><td>AreaParkir &#9670;&mdash; SlotParkir</td><td><b>Composition</b></td><td>Slot dibuat dan dimusnahkan bersama area.</td></tr>
+  <tr><td>ParkirService &#9671;&mdash; AreaParkir</td><td><b>Aggregation</b></td><td>Service memakai area; area dapat berdiri sendiri.</td></tr>
+  <tr><td>Tiket &rarr; Kendaraan, Tiket &rarr; SlotParkir</td><td>Association</td><td>Tiket merujuk kendaraan dan slot yang dipakai.</td></tr>
+  <tr><td>Pembayaran &rarr; Tiket</td><td>Association</td><td>Satu pembayaran untuk satu tiket.</td></tr>
+  <tr><td>ParkirService &rarr; Repository</td><td>Dependency</td><td>Service menyimpan data melalui repositori.</td></tr>
+</table>
+
+<h2>3.4 Sequence Diagram</h2>
+<h3>3.4.1 Sequence Diagram Kendaraan Masuk</h3>
+<figure>
+  <img src="../diagrams/seq-masuk.svg" alt="Sequence Diagram Kendaraan Masuk">
+  <figcaption>Gambar 3.2 Sequence Diagram Kendaraan Masuk</figcaption>
+</figure>
+
+<h3>3.4.2 Sequence Diagram Kendaraan Keluar</h3>
+<figure>
+  <img src="../diagrams/seq-keluar.svg" alt="Sequence Diagram Kendaraan Keluar">
+  <figcaption>Gambar 3.3 Sequence Diagram Kendaraan Keluar dan Pembayaran</figcaption>
+</figure>
+
+<h3>3.4.3 Sequence Diagram Laporan Harian</h3>
+<figure>
+  <img src="../diagrams/seq-laporan.svg" alt="Sequence Diagram Laporan">
+  <figcaption>Gambar 3.4 Sequence Diagram Laporan Harian dan Ekspor</figcaption>
+</figure>
+
+<h2>3.5 Activity Diagram</h2>
+<h3>3.5.1 Activity Diagram Kendaraan Masuk</h3>
+<figure>
+  <img src="../diagrams/act-masuk.svg" alt="Activity Diagram Masuk">
+  <figcaption>Gambar 3.5 Activity Diagram Proses Kendaraan Masuk</figcaption>
+</figure>
+
+<h3>3.5.2 Activity Diagram Kendaraan Keluar</h3>
+<figure>
+  <img src="../diagrams/act-keluar.svg" alt="Activity Diagram Keluar">
+  <figcaption>Gambar 3.6 Activity Diagram Proses Kendaraan Keluar</figcaption>
+</figure>
+
+<h2>3.6 Rancangan Antarmuka</h2>
+<p>Antarmuka terdiri atas layar login dan satu jendela utama dengan tab. Tab <i>Kelola Slot</i> dan <i>Kelola Pengguna</i> hanya muncul untuk admin.</p>
+<div class="wire">
++--------------------------------------------------------------+
+| SmartPark   |  Parkir Kampus          Administrator · ADMIN  |
++--------------------------------------------------------------+
+| [Dashboard] [Masuk] [Keluar] [Riwayat] [Laporan] [Slot] [User]|
++--------------------------------------------------------------+
+|  +-------------+ +-------------+ +-------------+ +---------+ |
+|  | Motor       | | Mobil       | | Pendapatan  | | Antrean | |
+|  | 18 / 20     | | 14 / 15     | | Rp245.000   | | 2       | |
+|  +-------------+ +-------------+ +-------------+ +---------+ |
+|                                                              |
+|  Denah Slot Parkir                                           |
+|  [A-01 ][A-02 ][A-03 ][A-04 ] ...   hijau = kosong          |
+|  [B-01 ][B-02 ][B-03 ] ...          merah = terisi           |
++--------------------------------------------------------------+
+</div>
+<p>Rancangan layar login: kolom username dan password, tombol Masuk, serta keterangan akun demo. Rancangan tab transaksi menempatkan formulir di bagian atas dan hasil/struk di bawah agar petugas tidak berpindah layar.</p>
+
+<h2>3.7 Mekanisme Penyimpanan Data</h2>
+<p>Data disimpan pada folder <code>data/</code> dalam format CSV. Setiap repositori bertanggung jawab atas satu berkas. Berkas dibuat otomatis dengan data awal bila belum ada.</p>
+<pre>data/slot.csv
+kode,zona,jenis,status
+A-01,A,MOTOR,KOSONG
+B-01,B,MOBIL,TERISI
+
+data/tiket.csv
+id,plat,jenis,pemilik,kodeSlot,waktuMasuk,waktuKeluar,tarif,status,metode
+T-20261130-0001,B1234XYZ,MOBIL,Budi,A-01,2026-11-30T08:15,2026-11-30T11:25,30000,SELESAI,TUNAI
+
+data/pengguna.csv
+username,passwordHash,nama,role
+admin,8c6976e5...,Administrator,ADMIN</pre>
+<p>Strategi konsistensi: tiket aktif pada <code>tiket.csv</code> menjadi sumber kebenaran okupansi. Saat aplikasi dimulai, seluruh slot direset lalu diisi ulang berdasarkan tiket berstatus AKTIF, sehingga tidak terjadi slot ganda atau slot terisi tanpa tiket.</p>
+</div>
+
+<!-- ================= BAB IV ================= -->
+<div class="bab">
+<h1>BAB IV<br>OBJECT-ORIENTED PROGRAMMING (OOP)</h1>
+
+<h2>4.1 Lingkungan dan Struktur Proyek</h2>
+<p>Aplikasi diimplementasikan dengan Java 21 dan Java Swing tanpa library eksternal. Struktur paket:</p>
+<pre>src/smartpark/
+  Main.java, AppContext.java
+  model/        Kendaraan, Motor, Mobil, SlotParkir, Tiket, AreaParkir,
+                Pengguna, Admin, Petugas, Pembayaran,
+                StrategiTarif, TarifMotor, TarifMobil, TarifFactory
+  model/enums/  JenisKendaraan, StatusTiket, MetodeBayar
+  exception/    ValidasiException, AreaPenuhException,
+                DataTidakDitemukanException, PembayaranKurangException
+  repository/   Repository, TiketRepository, SlotRepository,
+                PenggunaRepository, SeedData
+  service/      ParkirService, LaporanService, AuthService
+  ui/           LoginFrame, MainFrame, Theme
+  ui/panel/     DashboardPanel, MasukPanel, KeluarPanel, RiwayatPanel,
+                LaporanPanel, SlotPanel, PenggunaPanel
+  test/         TestRunner
+  util/         CsvUtil, FormatUtil, PasswordUtil</pre>
+
+<h2>4.2 Penerapan Encapsulation</h2>
+<p>Seluruh atribut model bersifat private atau protected. Perubahan state hanya melalui method yang memvalidasi, seperti <code>SlotParkir.tempati()</code> yang menolak slot terisi atau jenis kendaraan yang tidak cocok. Daftar slot pada <code>AreaParkir</code> dikembalikan sebagai <i>unmodifiable list</i> agar tidak dapat diubah dari luar.</p>
+<pre>public void tempati(Kendaraan kendaraan) throws ValidasiException {
+    if (!isKosong()) throw new ValidasiException("Slot " + kode + " sudah terisi.");
+    if (kendaraan.getJenis() != jenis)
+        throw new ValidasiException("Slot hanya untuk " + jenis.getLabel() + ".");
+    this.kendaraan = kendaraan;
+}
+
+public List&lt;SlotParkir&gt; getSlotList() {
+    return Collections.unmodifiableList(slotList);
+}</pre>
+
+<h2>4.3 Penerapan Inheritance</h2>
+<p><code>Motor</code> dan <code>Mobil</code> mewarisi <code>Kendaraan</code>; <code>Admin</code> dan <code>Petugas</code> mewarisi <code>Pengguna</code>. Konstruktor induk menangani validasi sehingga subkelas tidak menduplikasi logika.</p>
+<pre>public abstract class Kendaraan {
+    private final String platNomor;
+    private final String pemilik;
+    protected Kendaraan(String platNomor, String pemilik) throws ValidasiException { ... }
+    public abstract JenisKendaraan getJenis();
+}
+
+public class Mobil extends Kendaraan {
+    public Mobil(String platNomor, String pemilik) throws ValidasiException {
+        super(platNomor, pemilik);
+    }
+    @Override public JenisKendaraan getJenis() { return JenisKendaraan.MOBIL; }
+}</pre>
+
+<h2>4.4 Penerapan Polymorphism</h2>
+<p>Polimorfisme muncul pada dua tempat. Pertama, <code>getJenis()</code> dipanggil melalui referensi <code>Kendaraan</code> namun hasilnya bergantung pada objek aktual. Kedua, <code>StrategiTarif</code> dipilih saat runtime oleh <code>TarifFactory</code>, sehingga <code>hitungTarif()</code> mengeksekusi algoritma berbeda tanpa percabangan di pemanggil.</p>
+<pre>StrategiTarif strategi = TarifFactory.untuk(tiket.getKendaraan().getJenis());
+long tarif = strategi.hitungTarif(durasiJam);   // TarifMotor atau TarifMobil
+
+public static StrategiTarif untuk(JenisKendaraan jenis) {
+    return jenis == JenisKendaraan.MOTOR ? new TarifMotor() : new TarifMobil();
+}</pre>
+
+<h2>4.5 Penerapan Abstraction</h2>
+<p>Abstraksi diterapkan melalui kelas abstrak <code>Kendaraan</code> dan <code>Pengguna</code>, serta antarmuka <code>StrategiTarif</code> dan <code>Repository&lt;T&gt;</code>. Lapisan UI hanya bergantung pada kontrak service, bukan pada detail penyimpanan.</p>
+<pre>public interface Repository&lt;T&gt; {
+    List&lt;T&gt; muatSemua() throws IOException;
+    void simpanSemua(List&lt;T&gt; data) throws IOException;
+}</pre>
+
+<h2>4.6 Association, Aggregation, dan Composition</h2>
+<ul>
+  <li><b>Association:</b> <code>Tiket</code> menyimpan referensi <code>Kendaraan</code> dan <code>SlotParkir</code>; <code>Pembayaran</code> merujuk satu <code>Tiket</code>.</li>
+  <li><b>Aggregation:</b> <code>ParkirService</code> memakai <code>AreaParkir</code> yang dibuat di luar service, sehingga area tetap ada meskipun service diganti.</li>
+  <li><b>Composition:</b> <code>AreaParkir</code> memiliki <code>List&lt;SlotParkir&gt;</code> dan mengelola siklus hidup slot; slot tidak bermakna tanpa area.</li>
+</ul>
+
+<h2>4.7 Exception Handling</h2>
+<p>Empat eksepsi khusus dibuat agar kesalahan bisnis dapat dibedakan dari kesalahan teknis: <code>ValidasiException</code>, <code>AreaPenuhException</code>, <code>DataTidakDitemukanException</code>, dan <code>PembayaranKurangException</code>. Lapisan UI menangkap eksepsi tersebut dan menampilkan pesan yang dapat dipahami petugas.</p>
+<pre>try {
+    Pembayaran p = parkirService.kendaraanKeluar(plat, metode, uang, waktu);
+    tampilkanStruk(p);
+} catch (PembayaranKurangException e) {
+    JOptionPane.showMessageDialog(this, e.getMessage(), "Gagal", ERROR_MESSAGE);
+} catch (DataTidakDitemukanException e) {
+    JOptionPane.showMessageDialog(this, e.getMessage(), "Tidak ditemukan", WARNING_MESSAGE);
+}</pre>
+
+<h2>4.8 Collection</h2>
+<p>Koleksi digunakan sesuai kebutuhan: <code>List&lt;SlotParkir&gt;</code> untuk daftar slot, <code>List&lt;Tiket&gt;</code> untuk riwayat, <code>Map&lt;JenisKendaraan, Integer&gt;</code> untuk ringkasan ketersediaan, <code>EnumMap</code> untuk daftar tunggu per jenis, dan <code>Deque</code> sebagai antrean FIFO.</p>
+<pre>private final Map&lt;JenisKendaraan, Deque&lt;String[]&gt;&gt; daftarTunggu =
+        new EnumMap&lt;&gt;(JenisKendaraan.class);
+daftarTunggu.get(jenis).addLast(new String[]{plat, pemilik});</pre>
+
+<h2>4.9 Logika Bisnis Tarif Progresif</h2>
+<p>Durasi dihitung dengan pembulatan ke atas dan minimal satu jam. Setiap strategi memiliki tabel tarif sendiri; jam setelah entri terakhir memakai tarif tertinggi.</p>
+<pre>public long hitungDurasiJam(LocalDateTime keluar) {
+    long menit = Duration.between(waktuMasuk, keluar).toMinutes();
+    long jam = (menit + 59) / 60;
+    return Math.max(1, jam);
+}
+
+// TarifMobil: {5000, 7000, 9000}
+for (long i = 1; i &lt;= jam; i++) {
+    int indeks = (int) Math.min(i, TARIF.length) - 1;
+    total += TARIF[indeks];
+}</pre>
+<table>
+  <tr><th>Durasi</th><th>Motor</th><th>Mobil</th></tr>
+  <tr><td class="center">1 jam</td><td class="center">Rp2.000</td><td class="center">Rp5.000</td></tr>
+  <tr><td class="center">2 jam</td><td class="center">Rp5.000</td><td class="center">Rp12.000</td></tr>
+  <tr><td class="center">3 jam</td><td class="center">Rp9.000</td><td class="center">Rp21.000</td></tr>
+  <tr><td class="center">4 jam</td><td class="center">Rp13.000</td><td class="center">Rp30.000</td></tr>
+</table>
+
+<h2>4.10 Cara Menjalankan Aplikasi</h2>
+<pre>1. Pastikan JDK 21 terpasang.
+2. Jalankan build.bat  -> mengompilasi seluruh sumber ke build/classes
+3. Jalankan run.bat    -> membuka layar login
+4. Akun demo: admin / admin123 (Admin), kia / petugas123 (Petugas)
+5. Jalankan test.bat   -> menjalankan 53 assertion pengujian otomatis</pre>
+
+<h2>4.11 Tampilan Aplikasi</h2>
+<p>Tangkapan layar berikut diambil dari aplikasi yang berjalan dengan data contoh: lima kendaraan aktif dan satu transaksi selesai.</p>
+<figure>
+  <img src="screenshots/01-login.png" alt="Layar login" style="width:11cm;">
+  <figcaption>Gambar 4.1 Layar login dengan autentikasi berbasis peran</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/02-dashboard.png" alt="Dashboard" style="width:16cm;">
+  <figcaption>Gambar 4.2 Dashboard: ringkasan ketersediaan, pendapatan, dan denah slot</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/03-kendaraan-masuk.png" alt="Form kendaraan masuk" style="width:16cm;">
+  <figcaption>Gambar 4.3 Tab registrasi kendaraan masuk</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/04-kendaraan-keluar.png" alt="Form kendaraan keluar" style="width:16cm;">
+  <figcaption>Gambar 4.4 Tab proses kendaraan keluar dan pembayaran</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/06-laporan.png" alt="Laporan harian" style="width:16cm;">
+  <figcaption>Gambar 4.5 Laporan harian dengan total pendapatan dan ekspor CSV</figcaption>
+</figure>
+</div>
+
+<!-- ================= BAB V ================= -->
+<div class="bab">
+<h1>BAB V<br>PENGUJIAN DAN PEMBAHASAN</h1>
+
+<h2>5.1 Metode Pengujian</h2>
+<p>Pengujian dilakukan dua lapis. <b>Pengujian otomatis</b> memakai kelas <code>TestRunner</code> berisi 53 assertion yang mencakup validasi model, perhitungan tarif, alokasi slot, round-trip CSV, alur parkir, daftar tunggu, pembayaran, dan autentikasi. <b>Pengujian manual</b> dilakukan melalui antarmuka untuk memastikan alur pengguna berjalan.</p>
+
+<h2>5.2 Hasil Pengujian</h2>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:34%">Skenario</th><th style="width:38%">Hasil yang Diharapkan</th><th style="width:9%">Status</th><th style="width:12%">Metode</th></tr>
+  <tr><td class="center">TC-01</td><td>Login valid (admin/admin123)</td><td>Masuk dashboard, role Admin tampil</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-02</td><td>Login password salah</td><td>Pesan kesalahan, tetap di layar login</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-03</td><td>Motor masuk saat slot tersedia</td><td>Tiket dibuat, slot berkurang satu</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-04</td><td>Plat sama masuk dua kali</td><td>Ditolak "masih berada di area"</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-05</td><td>Motor masuk saat slot habis</td><td>AreaPenuhException, masuk daftar tunggu</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-06</td><td>Mobil tidak mendapat slot motor</td><td>Alokasi hanya pada slot mobil</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-07</td><td>Keluar 1 jam (mobil)</td><td>Tarif Rp5.000</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-08</td><td>Keluar 3 jam 10 menit (mobil)</td><td>Tarif Rp30.000 (4 jam)</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-09</td><td>Bayar tunai kurang</td><td>Ditolak, tiket tetap AKTIF</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-10</td><td>Bayar tunai pas</td><td>Kembalian Rp0, slot kosong</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-11</td><td>Bayar tunai lebih</td><td>Kembalian sesuai, struk tampil</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-12</td><td>Cari plat tidak ada</td><td>DataTidakDitemukanException</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-13</td><td>Admin menambah slot C-05</td><td>Slot muncul di dashboard</td><td class="center">Berhasil</td><td class="center">Manual</td></tr>
+  <tr><td class="center">TC-14</td><td>Petugas membuka kelola slot</td><td>Tab tidak tersedia (canManage=false)</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-15</td><td>Restart aplikasi</td><td>Tiket aktif dan slot terisi tetap sama</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-16</td><td>Laporan harian</td><td>Total = jumlah tarif tiket SELESAI hari itu</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+  <tr><td class="center">TC-17</td><td>Plat kosong / karakter aneh</td><td>ValidasiException, input ditolak</td><td class="center">Berhasil</td><td class="center">Otomatis</td></tr>
+</table>
+<p class="noindent"><b>Ringkasan eksekusi otomatis:</b> 53 assertion, 53 lulus, 0 gagal.</p>
+
+<h2>5.3 Pembahasan</h2>
+<p><b>Temuan 1 — normalisasi plat nomor.</b> Pengujian awal menunjukkan plat "B 1234 XY" dan "B1234XY" dianggap berbeda sehingga kendaraan yang sama bisa masuk dua kali. Perbaikan dilakukan dengan menambahkan kunci pencarian <code>getPlatKunci()</code> yang menghapus spasi, tanpa mengubah tampilan plat.</p>
+<p><b>Temuan 2 — koreksi perhitungan tarif.</b> Rancangan awal mencantumkan tarif motor empat jam sebesar Rp11.000. Setelah ditelusuri, tabel progresif 2.000 + 3.000 + 4.000 + 4.000 menghasilkan Rp13.000. Nilai pada rancangan dikoreksi dan diuji ulang.</p>
+<p><b>Temuan 3 — konsistensi data setelah restart.</b> Berkas slot menyimpan status, sedangkan berkas tiket menyimpan tiket aktif. Agar keduanya tidak bertentangan, saat startup status slot dibangun ulang dari tiket aktif. Pengujian round-trip memastikan tarif, status, dan metode pembayaran tetap utuh.</p>
+<p>Seluruh kebutuhan fungsional F01–F10 terpenuhi dan seluruh aturan bisnis R1–R8 diuji.</p>
+</div>
+
+<!-- ================= BAB VI ================= -->
+<div class="bab">
+<h1>BAB VI<br>KESIMPULAN DAN SARAN</h1>
+
+<h2>6.1 Kesimpulan</h2>
+<ol>
+  <li>Aplikasi SmartPark berhasil dibangun sebagai aplikasi desktop Java Swing yang mengalokasikan slot secara otomatis berdasarkan jenis kendaraan dan ketersediaan.</li>
+  <li>Tarif progresif dihitung otomatis dengan pembulatan ke atas per jam, menghasilkan nilai yang konsisten untuk motor dan mobil.</li>
+  <li>Kondisi area penuh ditangani melalui eksepsi khusus dan daftar tunggu FIFO yang mempromosikan kendaraan berikutnya secara otomatis.</li>
+  <li>Empat pilar OOP diterapkan secara nyata: enkapsulasi pada seluruh model, pewarisan pada Kendaraan dan Pengguna, polimorfisme pada jenis kendaraan dan strategi tarif, serta abstraksi pada kelas abstrak dan antarmuka.</li>
+  <li>Pengujian otomatis dengan 53 assertion dan 17 skenario pengujian menunjukkan seluruh fungsi utama berjalan sesuai aturan bisnis.</li>
+</ol>
+
+<h2>6.2 Saran</h2>
+<ol>
+  <li>Menambahkan basis data relasional (misalnya MySQL atau SQLite) agar mampu menangani volume transaksi yang lebih besar.</li>
+  <li>Mengintegrasikan kamera pembaca plat dan palang otomatis untuk mengurangi input manual.</li>
+  <li>Menambahkan fitur reservasi slot dan aplikasi pengendara berbasis web/mobile.</li>
+  <li>Menambahkan autentikasi berbasis token dan enkripsi kata sandi yang lebih kuat (bcrypt/Argon2).</li>
+</ol>
+</div>
+
+<!-- ================= DAFTAR PUSTAKA ================= -->
+<div class="bab">
+<h1>DAFTAR PUSTAKA</h1>
+<p class="noindent">Bloch, J. (2018). <i>Effective Java</i> (3rd ed.). Addison-Wesley.</p>
+<p class="noindent">Deitel, P., &amp; Deitel, H. (2020). <i>Java How to Program, Early Objects</i> (11th ed.). Pearson.</p>
+<p class="noindent">Fowler, M. (2004). <i>UML Distilled: A Brief Guide to the Standard Object Modeling Language</i> (3rd ed.). Addison-Wesley.</p>
+<p class="noindent">Horstmann, C. S. (2022). <i>Core Java, Volume I—Fundamentals</i> (12th ed.). Oracle Press.</p>
+<p class="noindent">Larman, C. (2004). <i>Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development</i> (3rd ed.). Prentice Hall.</p>
+<p class="noindent">Oracle. (2024). <i>Java Platform, Standard Edition 21 API Specification</i>. https://docs.oracle.com/en/java/javase/21/docs/api/</p>
+<p class="noindent">Sommerville, I. (2016). <i>Software Engineering</i> (10th ed.). Pearson.</p>
+</div>
+
+<!-- ================= LAMPIRAN ================= -->
+<div class="bab">
+<h1>LAMPIRAN</h1>
+
+<h2>Lampiran A — Tautan Repository</h2>
+<p class="noindent">Repository source code: <b>[isi tautan GitHub/GitLab setelah repository dibuat]</b></p>
+<p class="noindent">Struktur folder pengumpulan:</p>
+<pre>UASPBO_KelasXX_TemaD01_257006111211_257006111210_257006111213/
+  01_Laporan_Project.pdf
+  02_Slide_Presentasi.pptx
+  03_Link_Video.txt
+  source-code/</pre>
+
+<h2>Lampiran B — Pembagian Tugas</h2>
+<table>
+  <tr><th style="width:8%">No</th><th style="width:30%">Nama</th><th style="width:18%">NIM</th><th>Tanggung Jawab</th></tr>
+  <tr><td class="center">1</td><td>Kia Maulana Dwi Putra</td><td class="center">257006111211</td><td>Model domain dan logika bisnis (Kendaraan, Tarif, ParkirService), pengujian otomatis.</td></tr>
+  <tr><td class="center">2</td><td>Faishal Jaenudin Abdilah</td><td class="center">257006111210</td><td>Antarmuka Swing (login, dashboard, transaksi), integrasi UI dengan service.</td></tr>
+  <tr><td class="center">3</td><td>Andre Manika</td><td class="center">257006111213</td><td>Repositori dan persistensi CSV, laporan serta ekspor, dokumentasi.</td></tr>
+</table>
+
+<h2>Lampiran C — Daftar Kelas dan Berkas</h2>
+<table>
+  <tr><th style="width:40%">Berkas</th><th>Peran</th></tr>
+  <tr><td>model/Kendaraan.java, Motor.java, Mobil.java</td><td>Hierarki kendaraan (inheritance, polymorphism).</td></tr>
+  <tr><td>model/SlotParkir.java, AreaParkir.java</td><td>Komposisi slot dan alokasi.</td></tr>
+  <tr><td>model/Tiket.java, Pembayaran.java</td><td>Transaksi parkir dan pembayaran.</td></tr>
+  <tr><td>model/Pengguna.java, Admin.java, Petugas.java</td><td>Autentikasi dan hak akses.</td></tr>
+  <tr><td>model/StrategiTarif.java, TarifMotor.java, TarifMobil.java, TarifFactory.java</td><td>Strategi tarif progresif.</td></tr>
+  <tr><td>repository/*.java</td><td>Persistensi CSV dan data awal.</td></tr>
+  <tr><td>service/*.java</td><td>Logika bisnis, laporan, autentikasi.</td></tr>
+  <tr><td>ui/*.java, ui/panel/*.java</td><td>Antarmuka Swing.</td></tr>
+  <tr><td>test/TestRunner.java</td><td>53 assertion pengujian otomatis.</td></tr>
+</table>
+</div>
+
+</body>
+</html>

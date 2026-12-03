@@ -1,0 +1,126 @@
+classDiagram
+    direction LR
+
+    class Kendaraan {
+        <<abstract>>
+        #platNomor : String
+        #pemilik : String
+        +getPlatNomor() String
+        +getPemilik() String
+        +getPlatKunci() String
+        +getJenis() JenisKendaraan
+    }
+    class Motor {
+        +getJenis() JenisKendaraan
+    }
+    class Mobil {
+        +getJenis() JenisKendaraan
+    }
+    class SlotParkir {
+        -kode : String
+        -zona : String
+        -jenis : JenisKendaraan
+        -kendaraan : Kendaraan
+        +isKosong() boolean
+        +tempati(Kendaraan) void
+        +kosongkan() void
+    }
+    class Tiket {
+        -id : String
+        -kendaraan : Kendaraan
+        -slot : SlotParkir
+        -waktuMasuk : LocalDateTime
+        -waktuKeluar : LocalDateTime
+        -tarif : long
+        -status : StatusTiket
+        +hitungDurasiJam(LocalDateTime) long
+        +selesaikan(long, LocalDateTime, String) void
+    }
+    class AreaParkir {
+        -nama : String
+        -slotList : List~SlotParkir~
+        +tambahSlot(SlotParkir) void
+        +hapusSlot(String) boolean
+        +alokasikan(JenisKendaraan) SlotParkir
+        +bebaskan(SlotParkir) void
+        +jumlahKosong(JenisKendaraan) int
+    }
+    class Pengguna {
+        <<abstract>>
+        #username : String
+        #passwordHash : String
+        #nama : String
+        +login(String, String) boolean
+        +getRole() String
+        +canManage() boolean
+    }
+    class Admin {
+        +getRole() String
+        +canManage() boolean
+    }
+    class Petugas {
+        +getRole() String
+        +canManage() boolean
+    }
+    class Pembayaran {
+        -id : String
+        -tiket : Tiket
+        -metode : MetodeBayar
+        -jumlahBayar : long
+        -kembalian : long
+        +getKembalian() long
+    }
+    class StrategiTarif {
+        <<interface>>
+        +hitungTarif(long) long
+        +getNama() String
+    }
+    class TarifMotor {
+        +hitungTarif(long) long
+    }
+    class TarifMobil {
+        +hitungTarif(long) long
+    }
+    class ParkirService {
+        -area : AreaParkir
+        -tiketRepository : Repository~Tiket~
+        +kendaraanMasuk(String, JenisKendaraan, String) Tiket
+        +kendaraanKeluar(String, MetodeBayar, long, LocalDateTime) Pembayaran
+        +cariTiketAktif(String) Tiket
+    }
+    class LaporanService {
+        +laporanHarian(LocalDate) List~Tiket~
+        +totalPendapatan(LocalDate) long
+        +eksporCsv(LocalDate, String) void
+    }
+    class AuthService {
+        +login(String, String) Pengguna
+        +tambahPengguna(Pengguna) void
+    }
+    class Repository~T~ {
+        <<interface>>
+        +muatSemua() List~T~
+        +simpanSemua(List~T~) void
+    }
+    class TiketRepository {
+        +muatSemua() List~Tiket~
+        +simpanSemua(List~Tiket~) void
+    }
+
+    Motor --|> Kendaraan
+    Mobil --|> Kendaraan
+    Admin --|> Pengguna
+    Petugas --|> Pengguna
+    TarifMotor ..|> StrategiTarif
+    TarifMobil ..|> StrategiTarif
+    TiketRepository ..|> Repository
+
+    AreaParkir "1" *-- "0..*" SlotParkir : composition
+    Tiket --> Kendaraan : association
+    Tiket --> SlotParkir : association
+    Pembayaran --> Tiket : association
+    ParkirService o-- AreaParkir : aggregation
+    ParkirService --> Repository : dependency
+    Tiket ..> StrategiTarif : dependency
+    LaporanService --> Repository : dependency
+    AuthService --> Pengguna : dependency

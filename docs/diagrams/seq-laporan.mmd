@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor Admin
+    participant UI as LaporanPanel
+    participant Lap as LaporanService
+    participant Repo as TiketRepository
+    participant File as tiket.csv
+
+    Admin->>UI: pilih tanggal, klik "Tampilkan"
+    UI->>Lap: laporanHarian(tanggal)
+    Lap->>Repo: muatSemua()
+    Repo->>File: baca CSV
+    File-->>Repo: baris tiket
+    Repo-->>Lap: List<Tiket>
+    Lap->>Lap: filter status SELESAI & waktuKeluar = tanggal
+    Lap-->>UI: List<Tiket>
+    UI->>Lap: totalPendapatan(tanggal)
+    Lap-->>UI: total rupiah
+    UI-->>Admin: tabel transaksi + total
+
+    Admin->>UI: klik "Ekspor CSV"
+    UI->>Lap: eksporCsv(tanggal, path)
+    Lap->>File: tulis laporan-YYYY-MM-DD.csv
+    Lap-->>UI: selesai
+    UI-->>Admin: konfirmasi lokasi file

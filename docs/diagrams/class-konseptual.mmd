@@ -1,0 +1,56 @@
+classDiagram
+    direction LR
+
+    class Kendaraan {
+        platNomor
+        pemilik
+    }
+    class Motor
+    class Mobil
+    class SlotParkir {
+        kode
+        zona
+        jenis
+        status
+    }
+    class Tiket {
+        id
+        waktuMasuk
+        waktuKeluar
+        tarif
+        status
+    }
+    class AreaParkir {
+        nama
+    }
+    class Pengguna {
+        username
+        password
+        nama
+        role
+    }
+    class Admin
+    class Petugas
+    class Pembayaran {
+        metode
+        jumlahBayar
+        kembalian
+    }
+    class Tarif {
+        tarifPerJam
+    }
+    class Laporan {
+        tanggal
+        totalPendapatan
+    }
+
+    Motor --|> Kendaraan
+    Mobil --|> Kendaraan
+    Admin --|> Pengguna
+    Petugas --|> Pengguna
+    AreaParkir "1" *-- "0..*" SlotParkir : memiliki
+    Tiket --> Kendaraan : untuk
+    Tiket --> SlotParkir : memakai
+    Pembayaran --> Tiket : membayar
+    AreaParkir --> Tarif : menerapkan
+    Laporan --> Tiket : merekap

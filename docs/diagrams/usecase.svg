@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 730" width="1100" height="730" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="730" fill="#ffffff"/>
+
+  <!-- System boundary -->
+  <rect x="255" y="30" width="690" height="600" fill="#f7f9fc" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 4" rx="8"/>
+  <text x="270" y="52" font-size="15" fill="#5f6b7a" font-weight="bold">Sistem SmartPark</text>
+
+  <!-- ===== Actor: Petugas ===== -->
+  <g stroke="#333" stroke-width="1.8" fill="none">
+    <circle cx="125" cy="270" r="15" fill="#ffffff"/>
+    <line x1="125" y1="285" x2="125" y2="330"/>
+    <line x1="95" y1="302" x2="155" y2="302"/>
+    <line x1="125" y1="330" x2="103" y2="362"/>
+    <line x1="125" y1="330" x2="147" y2="362"/>
+  </g>
+  <text x="125" y="382" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Petugas</text>
+
+  <!-- ===== Actor: Admin ===== -->
+  <g stroke="#333" stroke-width="1.8" fill="none">
+    <circle cx="1010" cy="270" r="15" fill="#ffffff"/>
+    <line x1="1010" y1="285" x2="1010" y2="330"/>
+    <line x1="980" y1="302" x2="1040" y2="302"/>
+    <line x1="1010" y1="330" x2="988" y2="362"/>
+    <line x1="1010" y1="330" x2="1032" y2="362"/>
+  </g>
+  <text x="1010" y="382" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Admin</text>
+  <text x="1010" y="402" text-anchor="middle" font-size="11" fill="#777">(mewarisi akses Petugas)</text>
+
+  <!-- ===== Use cases ===== -->
+  <g fill="#e8f0fb" stroke="#1565c0" stroke-width="1.6">
+    <ellipse cx="520" cy="90"  rx="118" ry="27"/>
+    <ellipse cx="520" cy="165" rx="118" ry="27"/>
+    <ellipse cx="520" cy="240" rx="118" ry="27"/>
+    <ellipse cx="520" cy="315" rx="118" ry="27"/>
+    <ellipse cx="520" cy="390" rx="118" ry="27"/>
+    <ellipse cx="520" cy="465" rx="118" ry="27"/>
+    <ellipse cx="520" cy="540" rx="118" ry="27"/>
+    <ellipse cx="830" cy="200" rx="88" ry="25"/>
+    <ellipse cx="830" cy="300" rx="88" ry="25"/>
+  </g>
+  <g font-size="13" fill="#0d2c52" text-anchor="middle">
+    <text x="520" y="95">Login</text>
+    <text x="520" y="170">Kendaraan Masuk</text>
+    <text x="520" y="245">Cek Ketersediaan Slot</text>
+    <text x="520" y="320">Kendaraan Keluar &amp; Bayar</text>
+    <text x="520" y="395">Tangani Area Penuh</text>
+    <text x="520" y="470">Lihat Riwayat Transaksi</text>
+    <text x="520" y="545">Lihat &amp; Ekspor Laporan</text>
+    <text x="830" y="205">Kelola Slot Parkir</text>
+    <text x="830" y="305">Kelola Pengguna</text>
+  </g>
+
+  <!-- ===== Petugas -> use cases ===== -->
+  <g stroke="#333" stroke-width="1.3" fill="none">
+    <line x1="152" y1="258" x2="402" y2="90"  marker-end="url(#arrow)"/>
+    <line x1="155" y1="266" x2="402" y2="165" marker-end="url(#arrow)"/>
+    <line x1="158" y1="274" x2="402" y2="240" marker-end="url(#arrow)"/>
+    <line x1="160" y1="282" x2="402" y2="315" marker-end="url(#arrow)"/>
+    <line x1="158" y1="292" x2="402" y2="390" marker-end="url(#arrow)"/>
+    <line x1="155" y1="300" x2="402" y2="465" marker-end="url(#arrow)"/>
+    <line x1="152" y1="308" x2="402" y2="540" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ===== Admin -> admin use cases ===== -->
+  <g stroke="#333" stroke-width="1.3" fill="none">
+    <line x1="985" y1="262" x2="918" y2="205" marker-end="url(#arrow)"/>
+    <line x1="988" y1="276" x2="918" y2="298" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ===== include ===== -->
+  <g stroke="#666" stroke-width="1.3" stroke-dasharray="5 4" fill="none">
+    <path d="M638,165 C700,178 700,222 640,238" marker-end="url(#arrow)"/>
+  </g>
+  <text x="672" y="158" font-size="11" fill="#666">«include»</text>
+
+  <!-- Legend -->
+  <text x="270" y="612" font-size="11" fill="#777">Catatan: Admin dapat mengakses seluruh use case Petugas (pewarisan aktor).</text>
+</svg>

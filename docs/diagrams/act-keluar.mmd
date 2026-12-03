@@ -1,0 +1,21 @@
+flowchart TD
+    A([Mulai]) --> B[/Input plat/]
+    B --> C{Tiket aktif ditemukan?}
+    C -- tidak --> D[Tampilkan DataTidakDitemukanException]
+    D --> B
+    C -- ya --> E[Hitung durasi & tarif progresif]
+    E --> F[/Pilih metode & input uang/]
+    F --> G{Metode tunai?}
+    G -- ya --> H{Uang >= tarif?}
+    H -- tidak --> I[Tampilkan PembayaranKurangException]
+    I --> F
+    H -- ya --> J[Buat pembayaran]
+    G -- tidak --> J
+    J --> K[Tandai tiket SELESAI]
+    K --> L[Bebaskan slot]
+    L --> M[Simpan CSV]
+    M --> N{Ada antrean & slot kosong?}
+    N -- ya --> O[Promosikan kendaraan terdepan]
+    O --> N
+    N -- tidak --> P[Tampilkan struk]
+    P --> Q([Selesai])
